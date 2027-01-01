@@ -1,7 +1,7 @@
 {
-  "name": "Vite React Tailwind Template",
-  "short_name": "Vite React Tailwind Template",
-  "description": "Vite React Tailwind Template",
+  "name": "24",
+  "short_name": "24",
+  "description": "🧠 24 is a puzzle card game where players use all 4 numbers and basic math operations to make 24.",
   "start_url": "./",
   "display": "standalone",
   "background_color": "#ffffff",

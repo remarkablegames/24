@@ -1,24 +1,24 @@
 <p align="center">
-  <img src="public/logo.svg" width="100" alt="Vite React Tailwind Template">
+  <img src="public/logo.svg" width="100" alt="24">
 </p>
 
 # 24
 
-[![build](https://github.com/remarkablegames/vite-react-tailwind-template/actions/workflows/build.yml/badge.svg)](https://github.com/remarkablegames/vite-react-tailwind-template/actions/workflows/build.yml)
-[![test](https://github.com/remarkablegames/vite-react-tailwind-template/actions/workflows/test.yml/badge.svg)](https://github.com/remarkablegames/vite-react-tailwind-template/actions/workflows/test.yml)
-[![codecov](https://codecov.io/gh/remarkablegames/vite-react-tailwind-template/graph/badge.svg?token=DEr2eVeqdz)](https://codecov.io/gh/remarkablegames/vite-react-tailwind-template)
+[![build](https://github.com/remarkablegames/24/actions/workflows/build.yml/badge.svg)](https://github.com/remarkablegames/24/actions/workflows/build.yml)
+[![test](https://github.com/remarkablegames/24/actions/workflows/test.yml/badge.svg)](https://github.com/remarkablegames/24/actions/workflows/test.yml)
+[![codecov](https://codecov.io/gh/remarkablegames/24/graph/badge.svg?token=DEr2eVeqdz)](https://codecov.io/gh/remarkablegames/24)
 
-⚡ Vite React Tailwind Template
+🧠 **24** is a puzzle card game where players use all 4 numbers and basic math operations to make 24.
 
 Play in your browser:
 
-- [remarkablegames](https://remarkablegames.org/vite-react-tailwind-template/)
+- [remarkablegames](https://remarkablegames.org/24/)
 
 Or download for desktop:
 
-- [Windows](https://github.com/remarkablegames/vite-react-tailwind-template/releases/latest/download/windows.zip)
-- [macOS](https://github.com/remarkablegames/vite-react-tailwind-template/releases/latest/download/macos.zip)
-- [Linux](https://github.com/remarkablegames/vite-react-tailwind-template/releases/latest/download/linux.zip)
+- [Windows](https://github.com/remarkablegames/24/releases/latest/download/windows.zip)
+- [macOS](https://github.com/remarkablegames/24/releases/latest/download/macos.zip)
+- [Linux](https://github.com/remarkablegames/24/releases/latest/download/linux.zip)
 
 ## Prerequisites
 
@@ -33,8 +33,8 @@ brew install nvm
 Clone the repository:
 
 ```sh
-git clone https://github.com/remarkablegames/vite-react-tailwind-template.git
-cd vite-react-tailwind-template
+git clone https://github.com/remarkablegames/24.git
+cd 24
 ```
 
 Install the dependencies:
