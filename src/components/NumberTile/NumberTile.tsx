@@ -27,16 +27,13 @@ export function NumberTile({
     tile.face === null ? valueText : `${FACE_NAMES[tile.face]} (${valueText})`;
   const isLarge = tile.face !== null || valueText.length <= 2;
   const sizeClasses = isLarge ? 'text-4xl sm:text-6xl' : 'text-2xl sm:text-4xl';
-  const toneClasses = tile.merged
-    ? 'bg-gradient-to-b from-teal-50 to-emerald-50 text-teal-950 dark:from-teal-950/70 dark:to-emerald-950/50 dark:text-teal-50'
-    : 'bg-gradient-to-b from-white to-slate-50 text-slate-900 shadow-[0_10px_24px_-14px_rgba(15,23,42,0.45)] dark:from-slate-800 dark:to-slate-800/90 dark:text-white dark:shadow-none';
+  const toneClasses =
+    'bg-gradient-to-b from-white to-slate-50 text-slate-900 shadow-[0_10px_24px_-14px_rgba(15,23,42,0.45)] dark:from-slate-800 dark:to-slate-800/90 dark:text-white dark:shadow-none';
   const borderClasses = selected
     ? 'border-emerald-500 ring-4 ring-emerald-500/20 dark:border-emerald-400 dark:ring-emerald-400/25'
     : hinted
       ? 'border-amber-400 ring-4 ring-amber-400/25 dark:border-amber-400 dark:ring-amber-400/20'
-      : tile.merged
-        ? 'border-teal-200 dark:border-teal-700/60'
-        : 'border-slate-200 dark:border-slate-700';
+      : 'border-slate-200 dark:border-slate-700';
   const motionClasses =
     selected || hinted
       ? '-translate-y-1'
@@ -44,9 +41,6 @@ export function NumberTile({
         ? ''
         : 'hover:-translate-y-0.5 hover:border-emerald-400 hover:shadow-lg dark:hover:border-emerald-400';
   const cornerContent = tile.face ?? (tile.merged ? '=' : valueText);
-  const cornerTone = tile.merged
-    ? 'text-teal-600/80 dark:text-teal-300/80'
-    : 'text-slate-400 dark:text-slate-500';
 
   return (
     <button
@@ -61,7 +55,7 @@ export function NumberTile({
     >
       <span
         aria-hidden="true"
-        className={`absolute top-1.5 left-2 text-sm font-bold tracking-wide sm:top-2 sm:left-2.5 ${cornerTone}`}
+        className="absolute top-1.5 left-2 text-sm font-bold tracking-wide text-slate-400 sm:top-2 sm:left-2.5 dark:text-slate-500"
       >
         {cornerContent}
       </span>

@@ -88,7 +88,7 @@ describe('NumberTile', () => {
     );
 
     let button = screen.getByRole('button', { name: '8/3' });
-    expect(button).toHaveClass('border-teal-200');
+    expect(button).toHaveClass('border-slate-200');
     expect(button).toHaveTextContent('8/3');
 
     await user.click(button);
@@ -134,7 +134,7 @@ describe('NumberTile', () => {
 
     button = screen.getByRole('button', { name: '8/3' });
     expect(button).toBeDisabled();
-    expect(button).toHaveClass('border-teal-200');
+    expect(button).toHaveClass('border-slate-200');
 
     await user.click(button);
     expect(onSelect).toHaveBeenCalledTimes(1);
