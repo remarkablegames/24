@@ -2,7 +2,7 @@ import type { GameAction, GameState, Stats, Tile } from '../types/game';
 import { createFraction } from './fraction';
 import { createGameState, gameReducer } from './game';
 
-const EMPTY_STATS: Stats = { solved: 0, streak: 0, bestStreak: 0 };
+const EMPTY_STATS: Stats = { solved: 0 };
 
 function apply(state: GameState, ...actions: GameAction[]): GameState {
   return actions.reduce(gameReducer, state);
@@ -215,7 +215,7 @@ describe('game state', () => {
       expect(state.stats).toBe(EMPTY_STATS);
     });
 
-    it('wins on 24 and updates solved and streak stats', () => {
+    it('wins on 24 and increments the solved count', () => {
       const initial = createGameState('easy', [1, 1, 1, 8], EMPTY_STATS);
       const half = apply(
         initial,
@@ -251,28 +251,16 @@ describe('game state', () => {
       ]);
       expect(won.history).toHaveLength(3);
       expect(won.nextTileId).toBe(8);
-      expect(won.stats).toEqual({
-        solved: 1,
-        streak: 1,
-        bestStreak: 1,
-      });
+      expect(won.stats).toEqual({ solved: 1 });
       expect(won.solution).toBe(initial.solution);
     });
 
-    it('keeps a higher best streak while incrementing the current streak', () => {
-      const initial = createGameState('easy', [1, 1, 1, 8], {
-        solved: 5,
-        streak: 2,
-        bestStreak: 7,
-      });
+    it('increments an existing solved count on a win', () => {
+      const initial = createGameState('easy', [1, 1, 1, 8], { solved: 5 });
 
       const won = playWinningMoves(initial);
 
-      expect(won.stats).toEqual({
-        solved: 6,
-        streak: 3,
-        bestStreak: 7,
-      });
+      expect(won.stats).toEqual({ solved: 6 });
     });
 
     it('fails when no route to 24 remains with several tiles left', () => {
@@ -496,7 +484,7 @@ describe('game state', () => {
 
   describe('new rounds', () => {
     it('starts a new round with a new difficulty while keeping stats', () => {
-      const stats: Stats = { solved: 3, streak: 2, bestStreak: 5 };
+      const stats: Stats = { solved: 3 };
       const previous = apply(createGameState('medium', [1, 1, 1, 8], stats), {
         type: 'select-tile',
         tileId: 1,

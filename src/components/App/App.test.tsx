@@ -51,7 +51,7 @@ describe('App', () => {
     );
     expect(tileGroup().getAllByRole('button', { name: '1' })).toHaveLength(3);
     expect(tileGroup().getByRole('button', { name: '8' })).toBeVisible();
-    expect(statValues()).toEqual(['0', '0', '0']);
+    expect(statValues()).toEqual(['0']);
 
     await user.click(tileGroup().getAllByRole('button', { name: '1' })[0]);
     await user.click(screen.getByRole('button', { name: 'add' }));
@@ -72,13 +72,11 @@ describe('App', () => {
     expect(
       screen.getByRole('region', { name: 'You made 24!' }),
     ).toHaveTextContent('One solution: (1 + 1 + 1) × 8 = 24');
-    expect(statValues()).toEqual(['1', '1', '1']);
+    expect(statValues()).toEqual(['1']);
     expect(window.localStorage.getItem(STORAGE_KEY)).toBe(
       JSON.stringify({
         difficulty: 'easy',
         solved: 1,
-        streak: 1,
-        bestStreak: 1,
       }),
     );
 
@@ -98,7 +96,7 @@ describe('App', () => {
     expect(tileGroup().getByRole('button', { name: '3' })).toBeVisible();
     expect(tileGroup().getByRole('button', { name: '4' })).toBeVisible();
     expect(tileGroup().getByRole('button', { name: '6' })).toBeVisible();
-    expect(statValues()).toEqual(['1', '1', '1']);
+    expect(statValues()).toEqual(['1']);
   });
 
   it('supports hints, undo, reset, and difficulty changes', async () => {
@@ -164,8 +162,6 @@ describe('App', () => {
       JSON.stringify({
         difficulty: 'hard',
         solved: 0,
-        streak: 0,
-        bestStreak: 0,
       }),
     );
 
@@ -195,8 +191,6 @@ describe('App', () => {
       JSON.stringify({
         difficulty: 'hard',
         solved: 7,
-        streak: 3,
-        bestStreak: 9,
       }),
     );
 
@@ -207,7 +201,7 @@ describe('App', () => {
       'aria-pressed',
       'true',
     );
-    expect(statValues()).toEqual(['7', '3', '9']);
+    expect(statValues()).toEqual(['7']);
     expect(
       tileGroup().getByRole('button', { name: 'Jack (11)' }),
     ).toBeVisible();

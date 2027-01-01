@@ -34,8 +34,6 @@ describe('useGame', () => {
       JSON.stringify({
         difficulty: 'easy',
         solved: 0,
-        streak: 0,
-        bestStreak: 0,
       }),
     );
   });

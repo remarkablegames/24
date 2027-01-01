@@ -5,7 +5,7 @@ import { createGameState, gameReducer } from 'src/utils/game';
 
 import { GameBoard } from '.';
 
-const EMPTY_STATS: Stats = { solved: 0, streak: 0, bestStreak: 0 };
+const EMPTY_STATS: Stats = { solved: 0 };
 
 function apply(state: GameState, ...actions: GameAction[]): GameState {
   return actions.reduce(gameReducer, state);

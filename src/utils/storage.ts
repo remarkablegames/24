@@ -10,7 +10,7 @@ export interface Progress {
 function createDefaultProgress(): Progress {
   return {
     difficulty: 'easy',
-    stats: { solved: 0, streak: 0, bestStreak: 0 },
+    stats: { solved: 0 },
   };
 }
 
@@ -31,20 +31,15 @@ function toProgress(value: unknown): Progress | null {
     return null;
   }
 
-  const { bestStreak, difficulty, solved, streak } = value;
+  const { difficulty, solved } = value;
 
-  if (
-    !isDifficulty(difficulty) ||
-    !isNonNegativeInteger(solved) ||
-    !isNonNegativeInteger(streak) ||
-    !isNonNegativeInteger(bestStreak)
-  ) {
+  if (!isDifficulty(difficulty) || !isNonNegativeInteger(solved)) {
     return null;
   }
 
   return {
     difficulty,
-    stats: { solved, streak, bestStreak },
+    stats: { solved },
   };
 }
 

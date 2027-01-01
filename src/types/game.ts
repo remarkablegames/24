@@ -56,8 +56,6 @@ export type GameNotice = 'divide-by-zero' | 'no-solution';
 
 export interface Stats {
   solved: number;
-  streak: number;
-  bestStreak: number;
 }
 
 export interface UndoSnapshot {

@@ -48,32 +48,14 @@ export function App() {
 
           <dl
             aria-label="Your stats"
-            className="grid grid-cols-3 gap-2 sm:gap-3"
+            className="flex items-center gap-3 self-start rounded-2xl border border-white/80 bg-white/75 px-4 py-2 shadow-sm backdrop-blur-sm sm:self-auto dark:border-slate-800 dark:bg-slate-900/70 dark:shadow-none"
           >
-            <div className="rounded-2xl border border-white/80 bg-white/75 px-3 py-2 text-center shadow-sm backdrop-blur-sm dark:border-slate-800 dark:bg-slate-900/70 dark:shadow-none">
-              <dt className="text-sm font-bold tracking-wide text-slate-400 uppercase dark:text-slate-500">
-                Solved
-              </dt>
-              <dd className="text-lg font-bold text-slate-900 tabular-nums dark:text-white">
-                {state.stats.solved}
-              </dd>
-            </div>
-            <div className="rounded-2xl border border-white/80 bg-white/75 px-3 py-2 text-center shadow-sm backdrop-blur-sm dark:border-slate-800 dark:bg-slate-900/70 dark:shadow-none">
-              <dt className="text-sm font-bold tracking-wide text-slate-400 uppercase dark:text-slate-500">
-                Streak
-              </dt>
-              <dd className="text-lg font-bold text-slate-900 tabular-nums dark:text-white">
-                {state.stats.streak}
-              </dd>
-            </div>
-            <div className="rounded-2xl border border-white/80 bg-white/75 px-3 py-2 text-center shadow-sm backdrop-blur-sm dark:border-slate-800 dark:bg-slate-900/70 dark:shadow-none">
-              <dt className="text-sm font-bold tracking-wide text-slate-400 uppercase dark:text-slate-500">
-                Best
-              </dt>
-              <dd className="text-lg font-bold text-slate-900 tabular-nums dark:text-white">
-                {state.stats.bestStreak}
-              </dd>
-            </div>
+            <dt className="text-sm font-bold tracking-wide text-slate-400 uppercase dark:text-slate-500">
+              Solved
+            </dt>
+            <dd className="text-lg font-bold text-slate-900 tabular-nums dark:text-white">
+              {state.stats.solved}
+            </dd>
           </dl>
         </header>
 

@@ -118,13 +118,7 @@ function mergeTiles(
   }
 
   const stats =
-    status === 'won'
-      ? {
-          solved: state.stats.solved + 1,
-          streak: state.stats.streak + 1,
-          bestStreak: Math.max(state.stats.bestStreak, state.stats.streak + 1),
-        }
-      : state.stats;
+    status === 'won' ? { solved: state.stats.solved + 1 } : state.stats;
 
   return {
     ...state,
