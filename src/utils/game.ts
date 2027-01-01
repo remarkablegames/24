@@ -118,7 +118,14 @@ function mergeTiles(
   }
 
   const stats =
-    status === 'won' ? { solved: state.stats.solved + 1 } : state.stats;
+    status === 'won'
+      ? {
+          solved: {
+            ...state.stats.solved,
+            [state.difficulty]: state.stats.solved[state.difficulty] + 1,
+          },
+        }
+      : state.stats;
 
   return {
     ...state,

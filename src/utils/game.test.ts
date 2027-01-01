@@ -2,7 +2,7 @@ import type { GameAction, GameState, Stats, Tile } from '../types/game';
 import { createFraction } from './fraction';
 import { createGameState, gameReducer } from './game';
 
-const EMPTY_STATS: Stats = { solved: 0 };
+const EMPTY_STATS: Stats = { solved: { easy: 0, medium: 0, hard: 0 } };
 
 function apply(state: GameState, ...actions: GameAction[]): GameState {
   return actions.reduce(gameReducer, state);
@@ -251,16 +251,22 @@ describe('game state', () => {
       ]);
       expect(won.history).toHaveLength(3);
       expect(won.nextTileId).toBe(8);
-      expect(won.stats).toEqual({ solved: 1 });
+      expect(won.stats).toEqual({
+        solved: { easy: 1, medium: 0, hard: 0 },
+      });
       expect(won.solution).toBe(initial.solution);
     });
 
-    it('increments an existing solved count on a win', () => {
-      const initial = createGameState('easy', [1, 1, 1, 8], { solved: 5 });
+    it('increments the solved count for the current difficulty only', () => {
+      const initial = createGameState('hard', [1, 1, 1, 8], {
+        solved: { easy: 1, medium: 2, hard: 3 },
+      });
 
       const won = playWinningMoves(initial);
 
-      expect(won.stats).toEqual({ solved: 6 });
+      expect(won.stats).toEqual({
+        solved: { easy: 1, medium: 2, hard: 4 },
+      });
     });
 
     it('fails when no route to 24 remains with several tiles left', () => {
@@ -484,7 +490,7 @@ describe('game state', () => {
 
   describe('new rounds', () => {
     it('starts a new round with a new difficulty while keeping stats', () => {
-      const stats: Stats = { solved: 3 };
+      const stats: Stats = { solved: { easy: 1, medium: 2, hard: 3 } };
       const previous = apply(createGameState('medium', [1, 1, 1, 8], stats), {
         type: 'select-tile',
         tileId: 1,

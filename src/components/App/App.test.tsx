@@ -51,6 +51,7 @@ describe('App', () => {
     );
     expect(tileGroup().getAllByRole('button', { name: '1' })).toHaveLength(3);
     expect(tileGroup().getByRole('button', { name: '8' })).toBeVisible();
+    expect(screen.getByText('Solved')).toBeVisible();
     expect(statValues()).toEqual(['0']);
 
     await user.click(tileGroup().getAllByRole('button', { name: '1' })[0]);
@@ -76,7 +77,7 @@ describe('App', () => {
     expect(window.localStorage.getItem(STORAGE_KEY)).toBe(
       JSON.stringify({
         difficulty: 'easy',
-        solved: 1,
+        solved: { easy: 1, medium: 0, hard: 0 },
       }),
     );
 
@@ -145,6 +146,7 @@ describe('App', () => {
       'aria-pressed',
       'false',
     );
+    expect(screen.getByText('Solved')).toBeVisible();
     expect(
       screen.getByText('Hard: Few routes, face cards welcome · numbers 1–13'),
     ).toBeVisible();
@@ -161,7 +163,7 @@ describe('App', () => {
     expect(window.localStorage.getItem(STORAGE_KEY)).toBe(
       JSON.stringify({
         difficulty: 'hard',
-        solved: 0,
+        solved: { easy: 0, medium: 0, hard: 0 },
       }),
     );
 
@@ -184,13 +186,14 @@ describe('App', () => {
     expect(tileGroup().getByRole('button', { name: '6' })).toBeVisible();
   });
 
-  it('restores saved difficulty and stats on load', () => {
-    mockGenerateHand.mockReturnValueOnce([10, 11, 12, 13]);
+  it('restores saved difficulty and per-difficulty solved counts on load', async () => {
+    const user = userEvent.setup();
+    mockGenerateHand.mockReturnValue([10, 11, 12, 13]);
     window.localStorage.setItem(
       STORAGE_KEY,
       JSON.stringify({
         difficulty: 'hard',
-        solved: 7,
+        solved: { easy: 2, medium: 3, hard: 7 },
       }),
     );
 
@@ -201,9 +204,15 @@ describe('App', () => {
       'aria-pressed',
       'true',
     );
+    expect(screen.getByText('Solved')).toBeVisible();
     expect(statValues()).toEqual(['7']);
     expect(
       tileGroup().getByRole('button', { name: 'Jack (11)' }),
     ).toBeVisible();
+
+    await user.click(screen.getByRole('button', { name: 'Easy 1–9' }));
+
+    expect(screen.getByText('Solved')).toBeVisible();
+    expect(statValues()).toEqual(['2']);
   });
 });

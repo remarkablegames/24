@@ -54,7 +54,7 @@ export function App() {
               Solved
             </dt>
             <dd className="text-lg font-bold text-slate-900 tabular-nums dark:text-white">
-              {state.stats.solved}
+              {state.stats.solved[state.difficulty]}
             </dd>
           </dl>
         </header>

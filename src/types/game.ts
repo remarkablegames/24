@@ -55,7 +55,7 @@ export type GameStatus = 'failed' | 'playing' | 'won';
 export type GameNotice = 'divide-by-zero' | 'no-solution';
 
 export interface Stats {
-  solved: number;
+  solved: Record<Difficulty, number>;
 }
 
 export interface UndoSnapshot {

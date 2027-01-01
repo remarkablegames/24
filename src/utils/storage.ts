@@ -10,7 +10,9 @@ export interface Progress {
 function createDefaultProgress(): Progress {
   return {
     difficulty: 'easy',
-    stats: { solved: 0 },
+    stats: {
+      solved: { easy: 0, medium: 0, hard: 0 },
+    },
   };
 }
 
@@ -26,6 +28,15 @@ function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null;
 }
 
+function isSolvedCounts(value: unknown): value is Record<Difficulty, number> {
+  return (
+    isRecord(value) &&
+    isNonNegativeInteger(value.easy) &&
+    isNonNegativeInteger(value.medium) &&
+    isNonNegativeInteger(value.hard)
+  );
+}
+
 function toProgress(value: unknown): Progress | null {
   if (!isRecord(value)) {
     return null;
@@ -33,7 +44,7 @@ function toProgress(value: unknown): Progress | null {
 
   const { difficulty, solved } = value;
 
-  if (!isDifficulty(difficulty) || !isNonNegativeInteger(solved)) {
+  if (!isDifficulty(difficulty) || !isSolvedCounts(solved)) {
     return null;
   }
 

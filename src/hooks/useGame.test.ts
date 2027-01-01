@@ -33,7 +33,7 @@ describe('useGame', () => {
     expect(window.localStorage.getItem(STORAGE_KEY)).toBe(
       JSON.stringify({
         difficulty: 'easy',
-        solved: 0,
+        solved: { easy: 0, medium: 0, hard: 0 },
       }),
     );
   });
