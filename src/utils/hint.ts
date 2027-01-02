@@ -3,6 +3,8 @@ import { applyOperator, OPERATORS } from './fraction';
 import { hasSolution } from './solver';
 
 export function findHint(tiles: readonly Tile[]): Hint | null {
+  let fallback: Hint | null = null;
+
   for (const left of tiles) {
     for (const right of tiles) {
       if (left.id === right.id) {
@@ -21,7 +23,7 @@ export function findHint(tiles: readonly Tile[]): Hint | null {
           .map((tile) => tile.value);
 
         if (hasSolution([...remaining, result])) {
-          return {
+          const hint: Hint = {
             leftId: left.id,
             rightId: right.id,
             leftValue: left.value,
@@ -29,10 +31,16 @@ export function findHint(tiles: readonly Tile[]): Hint | null {
             operator,
             result,
           };
+
+          if (result.numerator > 0) {
+            return hint;
+          }
+
+          fallback ??= hint;
         }
       }
     }
   }
 
-  return null;
+  return fallback;
 }

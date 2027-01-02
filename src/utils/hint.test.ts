@@ -24,6 +24,19 @@ describe('findHint', () => {
     });
   });
 
+  it('prefers a positive operation over a negative one', () => {
+    const tiles = [tile(1, 1), tile(2, 2), tile(3, 2), tile(4, 8)];
+
+    expect(findHint(tiles)).toEqual({
+      leftId: 2,
+      rightId: 1,
+      leftValue: createFraction(2),
+      rightValue: createFraction(1),
+      operator: '-',
+      result: createFraction(1),
+    });
+  });
+
   it('suggests the fraction move needed for a hard hand', () => {
     const tiles = [tile(1, 3), tile(2, 3), tile(3, 8), tile(4, 8)];
 
