@@ -203,6 +203,7 @@ export function GameBoard({
             >
               <Check aria-hidden="true" className="h-4 w-4" strokeWidth={2.5} />
             </span>
+
             <h2
               id={winHeadingId}
               className="text-base font-bold text-emerald-950 sm:text-lg dark:text-emerald-50"
@@ -210,6 +211,7 @@ export function GameBoard({
               You made 24!
             </h2>
           </div>
+
           <button
             className={primaryButtonClasses}
             type="button"
@@ -223,15 +225,6 @@ export function GameBoard({
         <div className="mt-5 grid grid-cols-2 gap-2 sm:grid-cols-4">
           <button
             className={secondaryButtonClasses}
-            disabled={!canUndo}
-            type="button"
-            onClick={onUndo}
-          >
-            <Undo2 aria-hidden="true" className="h-4 w-4" />
-            Undo
-          </button>
-          <button
-            className={secondaryButtonClasses}
             disabled={!canReset}
             type="button"
             onClick={onReset}
@@ -239,6 +232,17 @@ export function GameBoard({
             <RotateCcw aria-hidden="true" className="h-4 w-4" />
             Reset
           </button>
+
+          <button
+            className={secondaryButtonClasses}
+            disabled={!canUndo}
+            type="button"
+            onClick={onUndo}
+          >
+            <Undo2 aria-hidden="true" className="h-4 w-4" />
+            Undo
+          </button>
+
           <button
             className={secondaryButtonClasses}
             disabled={!canHint}
@@ -248,6 +252,7 @@ export function GameBoard({
             <Lightbulb aria-hidden="true" className="h-4 w-4" />
             Hint
           </button>
+
           <button
             className={primaryButtonClasses}
             type="button"
@@ -270,6 +275,7 @@ export function GameBoard({
           >
             Your steps
           </h2>
+
           <ol className="mt-2 flex flex-col gap-1.5">
             {history.map((move, index) => (
               <li
@@ -279,6 +285,7 @@ export function GameBoard({
                 <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-slate-100 text-base font-bold text-slate-500 tabular-nums dark:bg-slate-800 dark:text-slate-400">
                   {index + 1}
                 </span>
+
                 <span className="font-medium tabular-nums">
                   {formatFraction(move.left)} {OPERATOR_SYMBOLS[move.operator]}{' '}
                   {formatFraction(move.right)} ={' '}
