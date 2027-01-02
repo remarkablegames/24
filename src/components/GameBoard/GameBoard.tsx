@@ -6,13 +6,14 @@ import {
   RotateCcw,
   Undo2,
 } from 'lucide-react';
-import { useId } from 'react';
+import { useEffect, useId, useRef } from 'react';
 import type { GameState, Operator } from 'src/types/game';
 import {
   formatFraction,
   OPERATOR_SYMBOLS,
   OPERATORS,
 } from 'src/utils/fraction';
+import { beep, cancel, focus, forward, success } from 'websfx';
 
 import { NumberTile } from '../NumberTile';
 import { OperatorButton } from '../OperatorButton';
@@ -109,6 +110,7 @@ export function GameBoard({
   const {
     hint,
     history,
+    notice,
     selectedOperator,
     selectedTileId,
     status,
@@ -127,6 +129,20 @@ export function GameBoard({
   const boardHeadingId = `${baseId}-board-heading`;
   const winHeadingId = `${baseId}-win-heading`;
   const historyHeadingId = `${baseId}-history-heading`;
+  const historyLengthRef = useRef(history.length);
+
+  useEffect(() => {
+    const previousHistoryLength = historyLengthRef.current;
+    historyLengthRef.current = history.length;
+
+    if (status === 'won') {
+      success({ volume: 0.5 });
+    } else if (status === 'failed' || notice !== null) {
+      cancel({ volume: 0.5 });
+    } else if (history.length > previousHistoryLength) {
+      forward({ volume: 0.5 });
+    }
+  }, [history.length, notice, status]);
 
   return (
     <section
@@ -215,7 +231,13 @@ export function GameBoard({
           <button
             className={primaryButtonClasses}
             type="button"
-            onClick={onNewPuzzle}
+            onClick={() => {
+              beep({ volume: 0.4 });
+              onNewPuzzle();
+            }}
+            onMouseEnter={() => {
+              focus({ volume: 0.2 });
+            }}
           >
             Next puzzle
             <ArrowRight aria-hidden="true" className="h-4 w-4" />
@@ -227,7 +249,17 @@ export function GameBoard({
             className={secondaryButtonClasses}
             disabled={!canReset}
             type="button"
-            onClick={onReset}
+            onClick={() => {
+              beep({ volume: 0.4 });
+              onReset();
+            }}
+            onMouseEnter={
+              canReset
+                ? () => {
+                    focus({ volume: 0.2 });
+                  }
+                : undefined
+            }
           >
             <RotateCcw aria-hidden="true" className="h-4 w-4" />
             Reset
@@ -237,7 +269,17 @@ export function GameBoard({
             className={secondaryButtonClasses}
             disabled={!canUndo}
             type="button"
-            onClick={onUndo}
+            onClick={() => {
+              beep({ volume: 0.4 });
+              onUndo();
+            }}
+            onMouseEnter={
+              canUndo
+                ? () => {
+                    focus({ volume: 0.2 });
+                  }
+                : undefined
+            }
           >
             <Undo2 aria-hidden="true" className="h-4 w-4" />
             Undo
@@ -247,7 +289,17 @@ export function GameBoard({
             className={secondaryButtonClasses}
             disabled={!canHint}
             type="button"
-            onClick={onHint}
+            onClick={() => {
+              beep({ volume: 0.4 });
+              onHint();
+            }}
+            onMouseEnter={
+              canHint
+                ? () => {
+                    focus({ volume: 0.2 });
+                  }
+                : undefined
+            }
           >
             <Lightbulb aria-hidden="true" className="h-4 w-4" />
             Hint
@@ -256,7 +308,13 @@ export function GameBoard({
           <button
             className={primaryButtonClasses}
             type="button"
-            onClick={onNewPuzzle}
+            onClick={() => {
+              beep({ volume: 0.4 });
+              onNewPuzzle();
+            }}
+            onMouseEnter={() => {
+              focus({ volume: 0.2 });
+            }}
           >
             <Plus aria-hidden="true" className="h-4 w-4" />
             New

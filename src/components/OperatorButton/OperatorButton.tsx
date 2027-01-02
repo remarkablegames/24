@@ -1,5 +1,6 @@
 import type { Operator } from 'src/types/game';
 import { OPERATOR_NAMES, OPERATOR_SYMBOLS } from 'src/utils/fraction';
+import { deselect, focus, select } from 'websfx';
 
 interface OperatorButtonProps {
   operator: Operator;
@@ -30,8 +31,21 @@ export function OperatorButton({
       className={`flex h-14 w-14 cursor-pointer items-center justify-center rounded-2xl border-2 text-2xl font-semibold transition-all duration-150 focus-visible:ring-4 focus-visible:ring-sky-500/40 focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-40 sm:h-16 sm:w-16 sm:text-3xl ${stateClasses}`}
       disabled={disabled}
       onClick={() => {
+        if (selected) {
+          deselect({ volume: 0.4 });
+        } else {
+          select({ volume: 0.4 });
+        }
+
         onSelect(operator);
       }}
+      onMouseEnter={
+        disabled
+          ? undefined
+          : () => {
+              focus({ volume: 0.2 });
+            }
+      }
     >
       <span aria-hidden="true">{OPERATOR_SYMBOLS[operator]}</span>
     </button>

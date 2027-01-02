@@ -1,3 +1,5 @@
+import { focus, open } from 'websfx';
+
 import { useGame } from '../../hooks/useGame';
 import { DIFFICULTIES, DIFFICULTY_ORDER } from '../../utils/puzzle';
 import { GameBoard } from '../GameBoard';
@@ -79,7 +81,11 @@ export function App() {
                   }`}
                   type="button"
                   onClick={() => {
+                    open({ volume: 0.4 });
                     changeDifficulty(difficulty);
+                  }}
+                  onMouseEnter={() => {
+                    focus({ volume: 0.2 });
                   }}
                 >
                   <span className="text-base font-bold">{item.label}</span>

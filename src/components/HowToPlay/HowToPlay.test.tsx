@@ -18,7 +18,7 @@ describe('HowToPlay', () => {
 
     expect(details).toHaveAttribute('open');
     expect(
-      screen.getByText('Use all four numbers exactly once.'),
+      screen.getByText('Use all 4 numbers exactly once.'),
     ).toBeInTheDocument();
 
     await user.click(summary);

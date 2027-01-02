@@ -98,6 +98,9 @@ describe('NumberTile', () => {
     expect(button).toHaveAttribute('aria-pressed', 'true');
     expect(button).toHaveClass('border-emerald-500');
 
+    await user.click(button);
+    expect(onSelect).toHaveBeenCalledTimes(2);
+
     rerender(
       <NumberTile
         disabled={false}
@@ -127,6 +130,6 @@ describe('NumberTile', () => {
     expect(button).toHaveClass('border-slate-200');
 
     await user.click(button);
-    expect(onSelect).toHaveBeenCalledTimes(1);
+    expect(onSelect).toHaveBeenCalledTimes(2);
   });
 });

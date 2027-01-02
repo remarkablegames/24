@@ -38,7 +38,8 @@ describe('OperatorButton', () => {
     },
   );
 
-  it('shows selected and hinted states', () => {
+  it('shows selected and hinted states', async () => {
+    const user = userEvent.setup();
     const onSelect = vi.fn();
     const { rerender } = render(
       <OperatorButton
@@ -53,6 +54,9 @@ describe('OperatorButton', () => {
     let button = screen.getByRole('button', { name: 'add' });
     expect(button).toHaveAttribute('aria-pressed', 'true');
     expect(button).toHaveClass('border-emerald-600');
+
+    await user.click(button);
+    expect(onSelect).toHaveBeenCalledWith('+');
 
     rerender(
       <OperatorButton

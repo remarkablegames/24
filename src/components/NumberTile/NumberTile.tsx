@@ -1,5 +1,6 @@
 import type { Tile } from 'src/types/game';
 import { formatFraction } from 'src/utils/fraction';
+import { deselect, focus, select } from 'websfx';
 
 interface NumberTileProps {
   tile: Tile;
@@ -41,8 +42,21 @@ export function NumberTile({
       className={`group relative flex h-24 w-16 shrink-0 cursor-pointer flex-col items-center justify-center rounded-2xl border-2 transition-all duration-200 focus-visible:ring-4 focus-visible:ring-sky-500/40 focus-visible:outline-none disabled:cursor-default sm:h-32 sm:w-24 ${toneClasses} ${borderClasses} ${motionClasses}`}
       disabled={disabled}
       onClick={() => {
+        if (selected) {
+          deselect({ volume: 0.4 });
+        } else {
+          select({ volume: 0.4 });
+        }
+
         onSelect(tile.id);
       }}
+      onMouseEnter={
+        disabled
+          ? undefined
+          : () => {
+              focus({ volume: 0.2 });
+            }
+      }
     >
       <span
         aria-hidden="true"
