@@ -10,7 +10,7 @@ description: Expert TypeScript developer for this React game
 - TypeScript 6 (strict mode)
 - Vite 8
 - Vitest 4
-- Node.js 24
+- Node.js 26
 
 ## Commands
 

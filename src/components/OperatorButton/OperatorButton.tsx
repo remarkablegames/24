@@ -27,7 +27,7 @@ export function OperatorButton({
       type="button"
       aria-label={OPERATOR_NAMES[operator]}
       aria-pressed={selected}
-      className={`flex h-14 w-14 items-center justify-center rounded-2xl border-2 text-2xl font-semibold transition-all duration-150 focus-visible:ring-4 focus-visible:ring-sky-500/40 focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-40 sm:h-16 sm:w-16 sm:text-3xl ${stateClasses}`}
+      className={`flex h-14 w-14 cursor-pointer items-center justify-center rounded-2xl border-2 text-2xl font-semibold transition-all duration-150 focus-visible:ring-4 focus-visible:ring-sky-500/40 focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-40 sm:h-16 sm:w-16 sm:text-3xl ${stateClasses}`}
       disabled={disabled}
       onClick={() => {
         onSelect(operator);
