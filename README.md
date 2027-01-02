@@ -8,7 +8,7 @@
 [![test](https://github.com/remarkablegames/24/actions/workflows/test.yml/badge.svg)](https://github.com/remarkablegames/24/actions/workflows/test.yml)
 [![codecov](https://codecov.io/gh/remarkablegames/24/graph/badge.svg?token=DEr2eVeqdz)](https://codecov.io/gh/remarkablegames/24)
 
-🧠 **24** is a puzzle card game where players use all 4 numbers and basic math operations to make 24.
+🟰 **24** is a math puzzle game: combine all four numbers exactly once using +, −, ×, and ÷ to make 24.
 
 Play in your browser:
 
@@ -19,6 +19,22 @@ Or download for desktop:
 - [Windows](https://github.com/remarkablegames/24/releases/latest/download/windows.zip)
 - [macOS](https://github.com/remarkablegames/24/releases/latest/download/macos.zip)
 - [Linux](https://github.com/remarkablegames/24/releases/latest/download/linux.zip)
+
+## How to Play
+
+1. Pick a number tile, choose an operator (+, −, ×, ÷), then pick a second tile to combine them.
+2. Use all four numbers exactly once.
+3. Keep combining until one tile remains. Make **24** to win.
+4. Fractions are exact, so intermediate results like `6/7` are allowed.
+5. Use <kbd>Hint</kbd>, <kbd>Undo</kbd>, <kbd>Reset</kbd>, or <kbd>New</kbd> if you get stuck.
+
+## Features
+
+- Easy (1–9), Medium (1–10), and Hard (1–13) puzzles.
+- Exact fraction arithmetic with dead-end, divide-by-zero, and wrong-result detection.
+- Hints, undo, reset, and new puzzle controls.
+- Per-difficulty solved counters saved locally.
+- Responsive, accessible light/dark interface with sound effects.
 
 ## Credits
 
