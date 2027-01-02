@@ -25,18 +25,12 @@ function playWinningMoves(state: GameState): GameState {
 
 describe('game state', () => {
   describe('createGameState', () => {
-    it('builds a fresh round with face cards represented in hard mode', () => {
+    it('builds a fresh round with two-digit tiles in hard mode', () => {
       const state = createGameState('hard', [10, 11, 12, 13], EMPTY_STATS);
 
       expect(state.difficulty).toBe('hard');
       expect(state.tiles).toHaveLength(4);
       expect(state.tiles.map((tile) => tile.id)).toEqual([1, 2, 3, 4]);
-      expect(state.tiles.map((tile) => tile.face)).toEqual([
-        null,
-        'J',
-        'Q',
-        'K',
-      ]);
       expect(state.tiles.map((tile) => tile.value)).toEqual(
         [10, 11, 12, 13].map((value) => createFraction(value)),
       );
@@ -174,19 +168,16 @@ describe('game state', () => {
         {
           id: 3,
           value: createFraction(1),
-          face: null,
           merged: false,
         },
         {
           id: 4,
           value: createFraction(8),
-          face: null,
           merged: false,
         },
         {
           id: 5,
           value: createFraction(2),
-          face: null,
           merged: true,
         },
       ]);
@@ -245,7 +236,6 @@ describe('game state', () => {
         {
           id: 7,
           value: createFraction(24),
-          face: null,
           merged: true,
         },
       ]);
@@ -323,7 +313,6 @@ describe('game state', () => {
         {
           id: 7,
           value: createFraction(10),
-          face: null,
           merged: true,
         },
       ]);
@@ -389,7 +378,6 @@ describe('game state', () => {
       const deadTiles: Tile[] = [1, 2, 3, 4].map((id) => ({
         id,
         value: createFraction(1),
-        face: null,
         merged: false,
       }));
       const state = gameReducer(

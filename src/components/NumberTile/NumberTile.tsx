@@ -1,4 +1,4 @@
-import type { FaceCard, Tile } from 'src/types/game';
+import type { Tile } from 'src/types/game';
 import { formatFraction } from 'src/utils/fraction';
 
 interface NumberTileProps {
@@ -9,12 +9,6 @@ interface NumberTileProps {
   onSelect: (tileId: number) => void;
 }
 
-const FACE_NAMES: Record<FaceCard, string> = {
-  J: 'Jack',
-  K: 'King',
-  Q: 'Queen',
-};
-
 export function NumberTile({
   tile,
   selected,
@@ -23,9 +17,7 @@ export function NumberTile({
   onSelect,
 }: NumberTileProps) {
   const valueText = formatFraction(tile.value);
-  const label =
-    tile.face === null ? valueText : `${FACE_NAMES[tile.face]} (${valueText})`;
-  const isLarge = tile.face !== null || valueText.length <= 2;
+  const isLarge = valueText.length <= 2;
   const sizeClasses = isLarge ? 'text-4xl sm:text-6xl' : 'text-2xl sm:text-4xl';
   const toneClasses =
     'bg-gradient-to-b from-white to-slate-50 text-slate-900 shadow-[0_10px_24px_-14px_rgba(15,23,42,0.45)] dark:from-slate-800 dark:to-slate-800/90 dark:text-white dark:shadow-none';
@@ -40,12 +32,11 @@ export function NumberTile({
       : disabled
         ? ''
         : 'hover:-translate-y-0.5 hover:border-emerald-400 hover:shadow-lg dark:hover:border-emerald-400';
-  const cornerContent = tile.face ?? (tile.merged ? '=' : valueText);
 
   return (
     <button
       type="button"
-      aria-label={label}
+      aria-label={valueText}
       aria-pressed={selected}
       className={`group relative flex h-24 w-16 shrink-0 cursor-pointer flex-col items-center justify-center rounded-2xl border-2 transition-all duration-200 focus-visible:ring-4 focus-visible:ring-sky-500/40 focus-visible:outline-none disabled:cursor-default sm:h-32 sm:w-24 ${toneClasses} ${borderClasses} ${motionClasses}`}
       disabled={disabled}
@@ -53,26 +44,20 @@ export function NumberTile({
         onSelect(tile.id);
       }}
     >
-      <span
-        aria-hidden="true"
-        className="absolute top-1.5 left-2 text-sm font-bold tracking-wide text-slate-400 sm:top-2 sm:left-2.5 dark:text-slate-500"
-      >
-        {cornerContent}
-      </span>
+      {tile.merged && (
+        <span
+          aria-hidden="true"
+          className="absolute top-1.5 left-2 text-sm font-bold tracking-wide text-slate-400 sm:top-2 sm:left-2.5 dark:text-slate-500"
+        >
+          =
+        </span>
+      )}
       <span
         aria-hidden="true"
         className={`font-bold tracking-tight tabular-nums ${sizeClasses}`}
       >
-        {tile.face ?? valueText}
+        {valueText}
       </span>
-      {tile.face !== null && (
-        <span
-          aria-hidden="true"
-          className="mt-1.5 rounded-full bg-slate-900/5 px-2 py-0.5 text-sm font-semibold text-slate-600 dark:bg-white/10 dark:text-slate-300"
-        >
-          {valueText}
-        </span>
-      )}
     </button>
   );
 }

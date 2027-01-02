@@ -21,7 +21,7 @@ export const DIFFICULTIES: Record<Difficulty, DifficultyConfig> = {
   easy: {
     label: 'Easy',
     range: '1–9',
-    tagline: 'Plenty of routes',
+    tagline: 'Plenty of solutions',
     maxNumber: 9,
     minSolutions: 10,
     maxSolutions: Number.POSITIVE_INFINITY,
@@ -29,7 +29,7 @@ export const DIFFICULTIES: Record<Difficulty, DifficultyConfig> = {
   medium: {
     label: 'Medium',
     range: '1–10',
-    tagline: 'A little more resistance',
+    tagline: 'Slightly more difficult',
     maxNumber: 10,
     minSolutions: 3,
     maxSolutions: 9,
@@ -37,7 +37,7 @@ export const DIFFICULTIES: Record<Difficulty, DifficultyConfig> = {
   hard: {
     label: 'Hard',
     range: '1–13',
-    tagline: 'Few routes, face cards welcome',
+    tagline: 'Fewer solutions',
     maxNumber: 13,
     minSolutions: 1,
     maxSolutions: 2,

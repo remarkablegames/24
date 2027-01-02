@@ -1,6 +1,6 @@
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import type { FaceCard, Tile } from 'src/types/game';
+import type { Tile } from 'src/types/game';
 import { createFraction } from 'src/utils/fraction';
 
 import { NumberTile } from '.';
@@ -9,14 +9,13 @@ function makeTile(overrides: Partial<Tile> = {}): Tile {
   return {
     id: 1,
     value: createFraction(8),
-    face: null,
     merged: false,
     ...overrides,
   };
 }
 
 describe('NumberTile', () => {
-  it('renders an initial tile and reports clicks', async () => {
+  it('renders an initial tile as a single value and reports clicks', async () => {
     const user = userEvent.setup();
     const onSelect = vi.fn();
 
@@ -35,40 +34,31 @@ describe('NumberTile', () => {
     expect(tile).toBeVisible();
     expect(tile).toHaveAttribute('aria-pressed', 'false');
     expect(tile).toHaveClass('border-slate-200');
+    expect(tile.textContent).toBe('8');
 
     await user.click(tile);
 
     expect(onSelect).toHaveBeenCalledWith(1);
   });
 
-  it.each([
-    ['J', 'Jack', 11],
-    ['Q', 'Queen', 12],
-    ['K', 'King', 13],
-  ] as [FaceCard, string, number][])(
-    'renders the %s face card with its numeric value',
-    (face, name, value) => {
-      render(
-        <NumberTile
-          disabled={false}
-          hinted={false}
-          selected={false}
-          tile={makeTile({ face, value: createFraction(value) })}
-          onSelect={vi.fn()}
-        />,
-      );
+  it.each([11, 12, 13])('renders %i as a plain number', (value) => {
+    render(
+      <NumberTile
+        disabled={false}
+        hinted={false}
+        selected={false}
+        tile={makeTile({ value: createFraction(value) })}
+        onSelect={vi.fn()}
+      />,
+    );
 
-      const tile = screen.getByRole('button', {
-        name: `${name} (${String(value)})`,
-      });
+    const tile = screen.getByRole('button', { name: String(value) });
 
-      expect(tile).toBeVisible();
-      expect(tile).toHaveTextContent(face);
-      expect(tile).toHaveTextContent(String(value));
-    },
-  );
+    expect(tile).toBeVisible();
+    expect(tile.textContent).toBe(String(value));
+  });
 
-  it('renders merged fractions with selected, hinted, and disabled states', async () => {
+  it('renders merged fractions with a marker and selected, hinted, and disabled states', async () => {
     const user = userEvent.setup();
     const onSelect = vi.fn();
     const tile = makeTile({
@@ -89,7 +79,7 @@ describe('NumberTile', () => {
 
     let button = screen.getByRole('button', { name: '8/3' });
     expect(button).toHaveClass('border-slate-200');
-    expect(button).toHaveTextContent('8/3');
+    expect(button.textContent).toBe('=8/3');
 
     await user.click(button);
     expect(onSelect).toHaveBeenCalledWith(7);

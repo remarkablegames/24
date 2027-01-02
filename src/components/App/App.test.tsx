@@ -148,18 +148,12 @@ describe('App', () => {
     );
     expect(screen.getByText('Solved')).toBeVisible();
     expect(
-      screen.getByText('Hard: Few routes, face cards welcome · numbers 1–13'),
+      screen.getByText('Hard: Fewer solutions · numbers 1–13'),
     ).toBeVisible();
     expect(tileGroup().getByRole('button', { name: '10' })).toBeVisible();
-    expect(
-      tileGroup().getByRole('button', { name: 'Jack (11)' }),
-    ).toBeVisible();
-    expect(
-      tileGroup().getByRole('button', { name: 'Queen (12)' }),
-    ).toBeVisible();
-    expect(
-      tileGroup().getByRole('button', { name: 'King (13)' }),
-    ).toBeVisible();
+    expect(tileGroup().getByRole('button', { name: '11' })).toBeVisible();
+    expect(tileGroup().getByRole('button', { name: '12' })).toBeVisible();
+    expect(tileGroup().getByRole('button', { name: '13' })).toBeVisible();
     expect(window.localStorage.getItem(STORAGE_KEY)).toBe(
       JSON.stringify({
         difficulty: 'hard',
@@ -206,9 +200,7 @@ describe('App', () => {
     );
     expect(screen.getByText('Solved')).toBeVisible();
     expect(statValues()).toEqual(['7']);
-    expect(
-      tileGroup().getByRole('button', { name: 'Jack (11)' }),
-    ).toBeVisible();
+    expect(tileGroup().getByRole('button', { name: '11' })).toBeVisible();
 
     await user.click(screen.getByRole('button', { name: 'Easy 1–9' }));
 

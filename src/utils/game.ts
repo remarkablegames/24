@@ -1,6 +1,5 @@
 import type {
   Difficulty,
-  FaceCard,
   GameAction,
   GameMove,
   GameState,
@@ -17,24 +16,10 @@ import { hasSolution, solve } from './solver';
 
 const INITIAL_TILE_COUNT = 4;
 
-function getFaceCard(value: number): FaceCard | null {
-  switch (value) {
-    case 11:
-      return 'J';
-    case 12:
-      return 'Q';
-    case 13:
-      return 'K';
-    default:
-      return null;
-  }
-}
-
 function createInitialTiles(hand: readonly number[]): Tile[] {
   return hand.map((number, index) => ({
     id: index + 1,
     value: createFraction(number),
-    face: getFaceCard(number),
     merged: false,
   }));
 }
@@ -86,7 +71,6 @@ function mergeTiles(
   const resultTile: Tile = {
     id: state.nextTileId,
     value: result,
-    face: null,
     merged: true,
   };
   const move: GameMove = {

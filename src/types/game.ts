@@ -24,12 +24,9 @@ export interface Solution {
   usesFraction: boolean;
 }
 
-export type FaceCard = 'J' | 'K' | 'Q';
-
 export interface Tile {
   id: number;
   value: Fraction;
-  face: FaceCard | null;
   merged: boolean;
 }
 

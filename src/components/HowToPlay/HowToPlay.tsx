@@ -43,8 +43,8 @@ export function HowToPlay() {
             Keep combining until one tile remains. Make 24 to win the round.
           </li>
           <li>
-            Fractions are exact, so values like 8/3 are allowed. Face cards
-            count as 11, 12 and 13.
+            Fractions are exact, so values like 8/3 are allowed, with numbers up
+            to 13 in Hard mode.
           </li>
         </ul>
       </div>

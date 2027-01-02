@@ -6,7 +6,6 @@ function tile(id: number, numerator: number, denominator = 1): Tile {
   return {
     id,
     value: createFraction(numerator, denominator),
-    face: null,
     merged: false,
   };
 }
