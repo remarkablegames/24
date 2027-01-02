@@ -113,10 +113,6 @@ export function App() {
         />
 
         <HowToPlay />
-
-        <footer className="pb-2 text-center text-sm text-slate-400 dark:text-slate-500">
-          Every puzzle is checked to have a solution.
-        </footer>
       </main>
     </div>
   );
