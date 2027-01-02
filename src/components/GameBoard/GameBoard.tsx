@@ -1,3 +1,4 @@
+import { useId } from 'react';
 import type { GameState, Operator } from 'src/types/game';
 import {
   formatFraction,
@@ -205,15 +206,19 @@ export function GameBoard({
   const prompt = getPrompt(state);
   const promptTone = getPromptTone(state);
   const operatorsDisabled = !isPlaying || selectedTileId === null;
+  const baseId = useId();
+  const boardHeadingId = `${baseId}-board-heading`;
+  const winHeadingId = `${baseId}-win-heading`;
+  const historyHeadingId = `${baseId}-history-heading`;
 
   return (
     <section
-      aria-labelledby="board-heading"
+      aria-labelledby={boardHeadingId}
       className="relative overflow-hidden rounded-[2rem] border border-white/80 bg-white/85 p-4 shadow-[0_24px_70px_-32px_rgba(15,23,42,0.45)] backdrop-blur-sm sm:p-6 dark:border-slate-800 dark:bg-slate-900/85 dark:shadow-none"
     >
       <div className="flex items-center justify-between gap-3">
         <h2
-          id="board-heading"
+          id={boardHeadingId}
           className="text-sm font-bold tracking-[0.2em] text-slate-400 uppercase dark:text-slate-500"
         >
           Make 24
@@ -270,7 +275,7 @@ export function GameBoard({
 
       {isWon ? (
         <div
-          aria-labelledby="win-heading"
+          aria-labelledby={winHeadingId}
           className="mt-5 flex flex-col gap-4 rounded-2xl border border-emerald-200 bg-gradient-to-br from-emerald-50 via-teal-50 to-white p-4 sm:flex-row sm:items-center sm:justify-between dark:border-emerald-800/60 dark:from-emerald-950/60 dark:via-teal-950/40 dark:to-slate-900"
           role="region"
         >
@@ -292,7 +297,7 @@ export function GameBoard({
               </svg>
             </span>
             <h2
-              id="win-heading"
+              id={winHeadingId}
               className="text-base font-bold text-emerald-950 sm:text-lg dark:text-emerald-50"
             >
               You made 24!
@@ -349,11 +354,11 @@ export function GameBoard({
 
       {history.length > 0 && (
         <section
-          aria-labelledby="history-heading"
+          aria-labelledby={historyHeadingId}
           className="mt-5 border-t border-slate-200/80 pt-4 dark:border-slate-800"
         >
           <h2
-            id="history-heading"
+            id={historyHeadingId}
             className="text-sm font-bold tracking-[0.18em] text-slate-400 uppercase dark:text-slate-500"
           >
             Your steps
