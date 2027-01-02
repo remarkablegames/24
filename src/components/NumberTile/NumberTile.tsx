@@ -44,14 +44,6 @@ export function NumberTile({
         onSelect(tile.id);
       }}
     >
-      {tile.merged && (
-        <span
-          aria-hidden="true"
-          className="absolute top-1.5 left-2 text-sm font-bold tracking-wide text-slate-400 sm:top-2 sm:left-2.5 dark:text-slate-500"
-        >
-          =
-        </span>
-      )}
       <span
         aria-hidden="true"
         className={`font-bold tracking-tight tabular-nums ${sizeClasses}`}

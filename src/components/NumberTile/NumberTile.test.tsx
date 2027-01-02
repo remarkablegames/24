@@ -58,7 +58,7 @@ describe('NumberTile', () => {
     expect(tile.textContent).toBe(String(value));
   });
 
-  it('renders merged fractions with a marker and selected, hinted, and disabled states', async () => {
+  it('renders merged fractions with selected, hinted, and disabled states', async () => {
     const user = userEvent.setup();
     const onSelect = vi.fn();
     const tile = makeTile({
@@ -79,7 +79,7 @@ describe('NumberTile', () => {
 
     let button = screen.getByRole('button', { name: '8/3' });
     expect(button).toHaveClass('border-slate-200');
-    expect(button.textContent).toBe('=8/3');
+    expect(button.textContent).toBe('8/3');
 
     await user.click(button);
     expect(onSelect).toHaveBeenCalledWith(7);

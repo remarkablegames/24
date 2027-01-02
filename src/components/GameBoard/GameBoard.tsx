@@ -1,3 +1,11 @@
+import {
+  ArrowRight,
+  Check,
+  Lightbulb,
+  Plus,
+  RotateCcw,
+  Undo2,
+} from 'lucide-react';
 import { useId } from 'react';
 import type { GameState, Operator } from 'src/types/game';
 import {
@@ -87,97 +95,6 @@ function getPromptTone(state: GameState): string {
   }
 
   return 'text-slate-500 dark:text-slate-400';
-}
-
-function UndoIcon() {
-  return (
-    <svg
-      aria-hidden="true"
-      className="h-4 w-4"
-      fill="none"
-      stroke="currentColor"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      strokeWidth={2}
-      viewBox="0 0 24 24"
-    >
-      <path d="M9 14 4 9l5-5" />
-      <path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11" />
-    </svg>
-  );
-}
-
-function ResetIcon() {
-  return (
-    <svg
-      aria-hidden="true"
-      className="h-4 w-4"
-      fill="none"
-      stroke="currentColor"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      strokeWidth={2}
-      viewBox="0 0 24 24"
-    >
-      <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
-      <path d="M3 3v5h5" />
-    </svg>
-  );
-}
-
-function HintIcon() {
-  return (
-    <svg
-      aria-hidden="true"
-      className="h-4 w-4"
-      fill="none"
-      stroke="currentColor"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      strokeWidth={2}
-      viewBox="0 0 24 24"
-    >
-      <path d="M9 18h6" />
-      <path d="M10 22h4" />
-      <path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.2 1 2V17h6v-.3c0-.8.4-1.5 1-2A7 7 0 0 0 12 2Z" />
-    </svg>
-  );
-}
-
-function PlusIcon() {
-  return (
-    <svg
-      aria-hidden="true"
-      className="h-4 w-4"
-      fill="none"
-      stroke="currentColor"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      strokeWidth={2}
-      viewBox="0 0 24 24"
-    >
-      <path d="M12 5v14" />
-      <path d="M5 12h14" />
-    </svg>
-  );
-}
-
-function ArrowIcon() {
-  return (
-    <svg
-      aria-hidden="true"
-      className="h-4 w-4"
-      fill="none"
-      stroke="currentColor"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      strokeWidth={2}
-      viewBox="0 0 24 24"
-    >
-      <path d="M5 12h14" />
-      <path d="m13 6 6 6-6 6" />
-    </svg>
-  );
 }
 
 export function GameBoard({
@@ -284,17 +201,7 @@ export function GameBoard({
               aria-hidden="true"
               className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-emerald-600 text-white shadow-sm dark:bg-emerald-400 dark:text-emerald-950"
             >
-              <svg
-                className="h-4 w-4"
-                fill="none"
-                stroke="currentColor"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={2.5}
-                viewBox="0 0 24 24"
-              >
-                <path d="m5 12 4 4L19 6" />
-              </svg>
+              <Check aria-hidden="true" className="h-4 w-4" strokeWidth={2.5} />
             </span>
             <h2
               id={winHeadingId}
@@ -309,7 +216,7 @@ export function GameBoard({
             onClick={onNewPuzzle}
           >
             Next puzzle
-            <ArrowIcon />
+            <ArrowRight aria-hidden="true" className="h-4 w-4" />
           </button>
         </div>
       ) : (
@@ -320,7 +227,7 @@ export function GameBoard({
             type="button"
             onClick={onUndo}
           >
-            <UndoIcon />
+            <Undo2 aria-hidden="true" className="h-4 w-4" />
             Undo
           </button>
           <button
@@ -329,7 +236,7 @@ export function GameBoard({
             type="button"
             onClick={onReset}
           >
-            <ResetIcon />
+            <RotateCcw aria-hidden="true" className="h-4 w-4" />
             Reset
           </button>
           <button
@@ -338,7 +245,7 @@ export function GameBoard({
             type="button"
             onClick={onHint}
           >
-            <HintIcon />
+            <Lightbulb aria-hidden="true" className="h-4 w-4" />
             Hint
           </button>
           <button
@@ -346,7 +253,7 @@ export function GameBoard({
             type="button"
             onClick={onNewPuzzle}
           >
-            <PlusIcon />
+            <Plus aria-hidden="true" className="h-4 w-4" />
             New
           </button>
         </div>
