@@ -1,7 +1,7 @@
 export function HowToPlay() {
   return (
     <details className="group rounded-2xl border border-slate-200/80 bg-white/70 backdrop-blur-sm dark:border-slate-800 dark:bg-slate-900/60">
-      <summary className="flex cursor-pointer list-none items-center justify-between gap-3 rounded-2xl px-4 py-3.5 text-sm font-semibold text-slate-700 focus-visible:ring-4 focus-visible:ring-sky-500/40 focus-visible:outline-none dark:text-slate-200 [&::-webkit-details-marker]:hidden">
+      <summary className="flex cursor-pointer list-none items-center justify-between gap-3 rounded-2xl px-4 py-3.5 text-base font-semibold text-slate-700 focus-visible:ring-4 focus-visible:ring-sky-500/40 focus-visible:outline-none dark:text-slate-200 [&::-webkit-details-marker]:hidden">
         <span className="flex items-center gap-2">
           <svg
             aria-hidden="true"
@@ -33,7 +33,7 @@ export function HowToPlay() {
         </svg>
       </summary>
       <div className="px-4 pb-4">
-        <ul className="list-disc space-y-2 pl-5 text-sm text-slate-600 marker:text-emerald-500 dark:text-slate-300">
+        <ul className="list-disc space-y-2 pl-5 text-base text-slate-600 marker:text-emerald-500 dark:text-slate-300">
           <li>Use all four numbers exactly once.</li>
           <li>
             Pick a tile, choose an operator, then pick a second tile to combine

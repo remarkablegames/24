@@ -73,7 +73,7 @@ describe('GameBoard', () => {
     expect(screen.getByRole('button', { name: 'Undo' })).toBeDisabled();
     expect(screen.getByRole('button', { name: 'Reset' })).toBeDisabled();
     expect(screen.getByRole('button', { name: 'Hint' })).toBeEnabled();
-    expect(screen.getByRole('button', { name: 'New puzzle' })).toBeEnabled();
+    expect(screen.getByRole('button', { name: 'New' })).toBeEnabled();
     expect(
       screen.queryByRole('region', { name: 'Your steps' }),
     ).not.toBeInTheDocument();
@@ -81,7 +81,7 @@ describe('GameBoard', () => {
     await user.click(screen.getByRole('button', { name: '8' }));
     expect(handlers.onSelectTile).toHaveBeenCalledWith(4);
 
-    await user.click(screen.getByRole('button', { name: 'New puzzle' }));
+    await user.click(screen.getByRole('button', { name: 'New' }));
     expect(handlers.onNewPuzzle).toHaveBeenCalledTimes(1);
 
     await user.click(screen.getByRole('button', { name: 'Undo' }));
@@ -291,7 +291,7 @@ describe('GameBoard', () => {
       screen.queryByRole('button', { name: 'Hint' }),
     ).not.toBeInTheDocument();
     expect(
-      screen.queryByRole('button', { name: 'New puzzle' }),
+      screen.queryByRole('button', { name: 'New' }),
     ).not.toBeInTheDocument();
 
     const history = screen.getByRole('region', { name: 'Your steps' });

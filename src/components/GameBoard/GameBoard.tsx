@@ -20,10 +20,10 @@ interface GameBoardProps {
 }
 
 const secondaryButtonClasses =
-  'inline-flex h-11 cursor-pointer items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-3 text-sm font-semibold text-slate-700 shadow-sm transition-colors hover:border-slate-300 hover:bg-slate-50 focus-visible:ring-4 focus-visible:ring-sky-500/40 focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-40 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:border-slate-600 dark:hover:bg-slate-700';
+  'inline-flex h-12 cursor-pointer items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-3 text-base font-semibold text-slate-700 shadow-sm transition-colors hover:border-slate-300 hover:bg-slate-50 focus-visible:ring-4 focus-visible:ring-sky-500/40 focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-40 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:border-slate-600 dark:hover:bg-slate-700';
 
 const primaryButtonClasses =
-  'inline-flex h-11 cursor-pointer items-center justify-center gap-2 rounded-xl border border-transparent bg-slate-900 px-4 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-slate-800 focus-visible:ring-4 focus-visible:ring-sky-500/40 focus-visible:outline-none dark:bg-emerald-400 dark:text-emerald-950 dark:hover:bg-emerald-300';
+  'inline-flex h-12 cursor-pointer items-center justify-center gap-2 rounded-xl border border-transparent bg-slate-900 px-4 text-base font-semibold text-white shadow-sm transition-colors hover:bg-slate-800 focus-visible:ring-4 focus-visible:ring-sky-500/40 focus-visible:outline-none dark:bg-emerald-400 dark:text-emerald-950 dark:hover:bg-emerald-300';
 
 function getPrompt(state: GameState): string {
   const { hint, notice, selectedOperator, selectedTileId, status, tiles } =
@@ -219,18 +219,18 @@ export function GameBoard({
       <div className="flex items-center justify-between gap-3">
         <h2
           id={boardHeadingId}
-          className="text-sm font-bold tracking-[0.2em] text-slate-400 uppercase dark:text-slate-500"
+          className="text-base font-bold tracking-[0.2em] text-slate-600 uppercase dark:text-slate-400"
         >
           Make 24
         </h2>
-        <span className="rounded-full bg-slate-100 px-2.5 py-1 text-sm font-semibold text-slate-500 tabular-nums dark:bg-slate-800 dark:text-slate-400">
+        <span className="rounded-full bg-slate-100 px-2.5 py-1 text-base font-semibold text-slate-500 tabular-nums dark:bg-slate-800 dark:text-slate-400">
           Moves {history.length}/3
         </span>
       </div>
 
       <p
         aria-live="polite"
-        className={`mt-3 min-h-10 text-center text-sm font-medium sm:text-base ${promptTone}`}
+        className={`mt-3 min-h-10 text-center text-base font-medium ${promptTone}`}
         role="status"
       >
         {prompt}
@@ -347,7 +347,7 @@ export function GameBoard({
             onClick={onNewPuzzle}
           >
             <PlusIcon />
-            New puzzle
+            New
           </button>
         </div>
       )}
@@ -359,7 +359,7 @@ export function GameBoard({
         >
           <h2
             id={historyHeadingId}
-            className="text-sm font-bold tracking-[0.18em] text-slate-400 uppercase dark:text-slate-500"
+            className="text-base font-bold tracking-[0.18em] text-slate-600 uppercase dark:text-slate-400"
           >
             Your steps
           </h2>
@@ -367,9 +367,9 @@ export function GameBoard({
             {history.map((move, index) => (
               <li
                 key={move.id}
-                className="flex items-center gap-3 text-sm text-slate-600 dark:text-slate-300"
+                className="flex items-center gap-3 text-base text-slate-600 dark:text-slate-300"
               >
-                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-slate-100 text-sm font-bold text-slate-500 tabular-nums dark:bg-slate-800 dark:text-slate-400">
+                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-slate-100 text-base font-bold text-slate-500 tabular-nums dark:bg-slate-800 dark:text-slate-400">
                   {index + 1}
                 </span>
                 <span className="font-medium tabular-nums">

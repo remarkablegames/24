@@ -40,7 +40,7 @@ export function App() {
               <h1 className="text-2xl font-black tracking-tight sm:text-3xl">
                 Twenty-Four
               </h1>
-              <p className="text-sm text-slate-500 dark:text-slate-400">
+              <p className="text-base text-slate-500 dark:text-slate-400">
                 Four numbers. One target.
               </p>
             </div>
@@ -50,7 +50,7 @@ export function App() {
             aria-label="Your stats"
             className="flex items-center gap-3 self-start rounded-2xl border border-white/80 bg-white/75 px-4 py-2 shadow-sm backdrop-blur-sm sm:self-auto dark:border-slate-800 dark:bg-slate-900/70 dark:shadow-none"
           >
-            <dt className="text-sm font-bold tracking-wide text-slate-400 uppercase dark:text-slate-500">
+            <dt className="text-base font-bold tracking-wide text-slate-600 uppercase dark:text-slate-400">
               Solved
             </dt>
             <dd className="text-lg font-bold text-slate-900 tabular-nums dark:text-white">
@@ -83,12 +83,12 @@ export function App() {
                     changeDifficulty(difficulty);
                   }}
                 >
-                  <span className="text-sm font-bold">{item.label}</span>
+                  <span className="text-base font-bold">{item.label}</span>
                   <span
-                    className={`text-sm font-medium ${
+                    className={`text-base font-medium ${
                       active
                         ? 'text-white/65 dark:text-emerald-950/70'
-                        : 'text-slate-400 dark:text-slate-500'
+                        : 'text-slate-600 dark:text-slate-400'
                     }`}
                   >
                     {item.range}
@@ -97,7 +97,7 @@ export function App() {
               );
             })}
           </div>
-          <p className="mt-2 text-center text-sm text-slate-500 dark:text-slate-400">
+          <p className="mt-2 text-center text-base text-slate-500 dark:text-slate-400">
             {config.label}: {config.tagline} · numbers {config.range}
           </p>
         </section>
