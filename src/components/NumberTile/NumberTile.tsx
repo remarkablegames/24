@@ -39,7 +39,7 @@ export function NumberTile({
       type="button"
       aria-label={valueText}
       aria-pressed={selected}
-      className={`group relative flex h-24 w-16 shrink-0 cursor-pointer flex-col items-center justify-center rounded-2xl border-2 transition-all duration-200 focus-visible:ring-4 focus-visible:ring-sky-500/40 focus-visible:outline-none disabled:cursor-default sm:h-32 sm:w-24 ${toneClasses} ${borderClasses} ${motionClasses}`}
+      className={`group relative flex h-24 w-16 shrink-0 cursor-pointer flex-col items-center justify-center rounded-2xl border-2 transition-all duration-200 select-none focus-visible:ring-4 focus-visible:ring-sky-500/40 focus-visible:outline-none disabled:cursor-default sm:h-32 sm:w-24 ${toneClasses} ${borderClasses} ${motionClasses}`}
       disabled={disabled}
       onClick={() => {
         if (selected) {

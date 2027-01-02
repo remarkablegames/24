@@ -5,7 +5,7 @@ export function HowToPlay() {
   return (
     <details className="group rounded-2xl border border-slate-200/80 bg-white/70 backdrop-blur-sm dark:border-slate-800 dark:bg-slate-900/60">
       <summary
-        className="flex cursor-pointer list-none items-center justify-between gap-3 rounded-2xl px-4 py-3.5 text-base font-semibold text-slate-700 focus-visible:ring-4 focus-visible:ring-sky-500/40 focus-visible:outline-none dark:text-slate-200 [&::-webkit-details-marker]:hidden"
+        className="flex cursor-pointer list-none items-center justify-between gap-3 rounded-2xl px-4 py-3.5 text-base font-semibold text-slate-700 select-none focus-visible:ring-4 focus-visible:ring-sky-500/40 focus-visible:outline-none dark:text-slate-200 [&::-webkit-details-marker]:hidden"
         onClick={() => {
           copy({ volume: 0.4 });
         }}

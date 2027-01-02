@@ -29,10 +29,10 @@ interface GameBoardProps {
 }
 
 const secondaryButtonClasses =
-  'inline-flex h-12 cursor-pointer items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-3 text-base font-semibold text-slate-700 shadow-sm transition-colors hover:border-slate-300 hover:bg-slate-50 focus-visible:ring-4 focus-visible:ring-sky-500/40 focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-40 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:border-slate-600 dark:hover:bg-slate-700';
+  'inline-flex h-12 cursor-pointer items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-3 text-base font-semibold text-slate-700 shadow-sm transition-colors select-none hover:border-slate-300 hover:bg-slate-50 focus-visible:ring-4 focus-visible:ring-sky-500/40 focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-40 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:border-slate-600 dark:hover:bg-slate-700';
 
 const primaryButtonClasses =
-  'inline-flex h-12 cursor-pointer items-center justify-center gap-2 rounded-xl border border-transparent bg-slate-900 px-4 text-base font-semibold text-white shadow-sm transition-colors hover:bg-slate-800 focus-visible:ring-4 focus-visible:ring-sky-500/40 focus-visible:outline-none dark:bg-emerald-400 dark:text-emerald-950 dark:hover:bg-emerald-300';
+  'inline-flex h-12 cursor-pointer items-center justify-center gap-2 rounded-xl border border-transparent bg-slate-900 px-4 text-base font-semibold text-white shadow-sm transition-colors select-none hover:bg-slate-800 focus-visible:ring-4 focus-visible:ring-sky-500/40 focus-visible:outline-none dark:bg-emerald-400 dark:text-emerald-950 dark:hover:bg-emerald-300';
 
 function getPrompt(state: GameState): string {
   const { hint, notice, selectedOperator, selectedTileId, status, tiles } =

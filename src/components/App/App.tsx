@@ -74,7 +74,7 @@ export function App() {
                   key={difficulty}
                   aria-label={`${item.label} ${item.range}`}
                   aria-pressed={active}
-                  className={`flex min-h-12 cursor-pointer flex-col items-center justify-center rounded-2xl px-3 py-2 text-center transition-all duration-150 focus-visible:ring-4 focus-visible:ring-sky-500/40 focus-visible:outline-none ${
+                  className={`flex min-h-12 cursor-pointer flex-col items-center justify-center rounded-2xl px-3 py-2 text-center transition-all duration-150 select-none focus-visible:ring-4 focus-visible:ring-sky-500/40 focus-visible:outline-none ${
                     active
                       ? 'bg-slate-900 text-white shadow-md dark:bg-emerald-400 dark:text-emerald-950'
                       : 'text-slate-600 hover:bg-white hover:text-slate-900 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white'
