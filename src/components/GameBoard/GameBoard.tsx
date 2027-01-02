@@ -4,7 +4,6 @@ import {
   OPERATOR_SYMBOLS,
   OPERATORS,
 } from 'src/utils/fraction';
-import { formatExpression } from 'src/utils/solver';
 
 import { NumberTile } from '../NumberTile';
 import { OperatorButton } from '../OperatorButton';
@@ -194,7 +193,6 @@ export function GameBoard({
     history,
     selectedOperator,
     selectedTileId,
-    solution,
     status,
     tiles,
     undoStack,
@@ -276,10 +274,10 @@ export function GameBoard({
           className="mt-5 flex flex-col gap-4 rounded-2xl border border-emerald-200 bg-gradient-to-br from-emerald-50 via-teal-50 to-white p-4 sm:flex-row sm:items-center sm:justify-between dark:border-emerald-800/60 dark:from-emerald-950/60 dark:via-teal-950/40 dark:to-slate-900"
           role="region"
         >
-          <div className="flex items-start gap-3">
+          <div className="flex items-center gap-3">
             <span
               aria-hidden="true"
-              className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-emerald-600 text-white shadow-sm dark:bg-emerald-400 dark:text-emerald-950"
+              className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-emerald-600 text-white shadow-sm dark:bg-emerald-400 dark:text-emerald-950"
             >
               <svg
                 className="h-4 w-4"
@@ -293,20 +291,12 @@ export function GameBoard({
                 <path d="m5 12 4 4L19 6" />
               </svg>
             </span>
-            <div>
-              <h2
-                id="win-heading"
-                className="text-base font-bold text-emerald-950 sm:text-lg dark:text-emerald-50"
-              >
-                You made 24!
-              </h2>
-              <p className="mt-1 text-sm text-emerald-900/80 dark:text-emerald-100/80">
-                One solution:{' '}
-                <span className="font-semibold text-emerald-950 dark:text-emerald-50">
-                  {formatExpression(solution.expression)} = 24
-                </span>
-              </p>
-            </div>
+            <h2
+              id="win-heading"
+              className="text-base font-bold text-emerald-950 sm:text-lg dark:text-emerald-50"
+            >
+              You made 24!
+            </h2>
           </div>
           <button
             className={primaryButtonClasses}

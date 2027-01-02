@@ -5,14 +5,13 @@ import type {
   GameState,
   GameStatus,
   Operator,
-  Solution,
   Stats,
   Tile,
   UndoSnapshot,
 } from '../types/game';
 import { applyOperator, createFraction, isTwentyFour } from './fraction';
 import { findHint } from './hint';
-import { hasSolution, solve } from './solver';
+import { hasSolution } from './solver';
 
 const INITIAL_TILE_COUNT = 4;
 
@@ -22,10 +21,6 @@ function createInitialTiles(hand: readonly number[]): Tile[] {
     value: createFraction(number),
     merged: false,
   }));
-}
-
-function createSolution(hand: readonly number[]): Solution {
-  return solve(hand.map((number) => createFraction(number)))[0];
 }
 
 export function createGameState(
@@ -47,7 +42,6 @@ export function createGameState(
     notice: null,
     status: 'playing',
     nextTileId: initialTiles.length + 1,
-    solution: createSolution(hand),
     stats,
   };
 }

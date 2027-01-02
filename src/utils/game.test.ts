@@ -44,7 +44,6 @@ describe('game state', () => {
       expect(state.notice).toBeNull();
       expect(state.status).toBe('playing');
       expect(state.nextTileId).toBe(5);
-      expect(state.solution.expression.type).toBe('operation');
       expect(state.stats).toBe(EMPTY_STATS);
     });
   });
@@ -244,7 +243,6 @@ describe('game state', () => {
       expect(won.stats).toEqual({
         solved: { easy: 1, medium: 0, hard: 0 },
       });
-      expect(won.solution).toBe(initial.solution);
     });
 
     it('increments the solved count for the current difficulty only', () => {

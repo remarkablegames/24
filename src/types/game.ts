@@ -7,20 +7,7 @@ export interface Fraction {
   denominator: number;
 }
 
-export type ExpressionNode =
-  | {
-      type: 'number';
-      value: Fraction;
-    }
-  | {
-      type: 'operation';
-      operator: Operator;
-      left: ExpressionNode;
-      right: ExpressionNode;
-    };
-
 export interface Solution {
-  expression: ExpressionNode;
   usesFraction: boolean;
 }
 
@@ -73,7 +60,6 @@ export interface GameState {
   notice: GameNotice | null;
   status: GameStatus;
   nextTileId: number;
-  solution: Solution;
   stats: Stats;
 }
 

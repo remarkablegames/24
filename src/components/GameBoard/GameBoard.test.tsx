@@ -263,7 +263,7 @@ describe('GameBoard', () => {
     expect(screen.getByRole('button', { name: 'Hint' })).toBeDisabled();
   });
 
-  it('celebrates a win with a solution and a next-puzzle action', async () => {
+  it('celebrates a win and starts the next puzzle', async () => {
     const user = userEvent.setup();
     const handlers = setup(winningState());
 
@@ -277,7 +277,7 @@ describe('GameBoard', () => {
     expect(heading).toBeVisible();
 
     const winPanel = screen.getByRole('region', { name: 'You made 24!' });
-    expect(winPanel).toHaveTextContent('One solution: (1 + 1 + 1) × 8 = 24');
+    expect(winPanel).toHaveTextContent('You made 24!');
 
     expect(screen.getByRole('button', { name: '24' })).toBeDisabled();
     expect(screen.getByRole('button', { name: 'multiply' })).toBeDisabled();
