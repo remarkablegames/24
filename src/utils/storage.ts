@@ -9,7 +9,7 @@ export interface Progress {
 
 function createDefaultProgress(): Progress {
   return {
-    difficulty: 'easy',
+    difficulty: 'medium',
     stats: {
       solved: { easy: 0, medium: 0, hard: 0 },
     },

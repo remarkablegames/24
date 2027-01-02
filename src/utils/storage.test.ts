@@ -13,7 +13,7 @@ describe('progress storage', () => {
 
   it('returns default progress when nothing is stored', () => {
     expect(loadProgress()).toEqual({
-      difficulty: 'easy',
+      difficulty: 'medium',
       stats: { solved: EMPTY_SOLVED },
     });
   });
@@ -74,7 +74,7 @@ describe('progress storage', () => {
     window.localStorage.setItem(STORAGE_KEY, raw);
 
     expect(loadProgress()).toEqual({
-      difficulty: 'easy',
+      difficulty: 'medium',
       stats: { solved: EMPTY_SOLVED },
     });
   });
@@ -85,7 +85,7 @@ describe('progress storage', () => {
     });
 
     expect(loadProgress()).toEqual({
-      difficulty: 'easy',
+      difficulty: 'medium',
       stats: { solved: EMPTY_SOLVED },
     });
   });

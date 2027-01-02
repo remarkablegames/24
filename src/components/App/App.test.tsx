@@ -45,7 +45,7 @@ describe('App', () => {
     expect(
       screen.getByRole('heading', { level: 1, name: 'Twenty-Four' }),
     ).toBeVisible();
-    expect(screen.getByRole('button', { name: 'Easy 1–9' })).toHaveAttribute(
+    expect(screen.getByRole('button', { name: 'Medium 1–10' })).toHaveAttribute(
       'aria-pressed',
       'true',
     );
@@ -74,8 +74,8 @@ describe('App', () => {
     expect(statValues()).toEqual(['1']);
     expect(window.localStorage.getItem(STORAGE_KEY)).toBe(
       JSON.stringify({
-        difficulty: 'easy',
-        solved: { easy: 1, medium: 0, hard: 0 },
+        difficulty: 'medium',
+        solved: { easy: 0, medium: 1, hard: 0 },
       }),
     );
 
@@ -84,7 +84,7 @@ describe('App', () => {
     expect(mockGenerateHand).toHaveBeenCalledTimes(2);
     expect(mockGenerateHand).toHaveBeenNthCalledWith(
       2,
-      'easy',
+      'medium',
       expect.any(Function),
       [1, 1, 1, 8],
     );
@@ -126,7 +126,7 @@ describe('App', () => {
     expect(tileGroup().getAllByRole('button', { name: '1' })).toHaveLength(3);
     expect(screen.getByRole('button', { name: 'Reset' })).toBeDisabled();
 
-    await user.click(screen.getByRole('button', { name: 'Easy 1–9' }));
+    await user.click(screen.getByRole('button', { name: 'Medium 1–10' }));
     expect(mockGenerateHand).toHaveBeenCalledTimes(1);
 
     await user.click(screen.getByRole('button', { name: 'Hard 1–13' }));
@@ -140,7 +140,7 @@ describe('App', () => {
       'aria-pressed',
       'true',
     );
-    expect(screen.getByRole('button', { name: 'Easy 1–9' })).toHaveAttribute(
+    expect(screen.getByRole('button', { name: 'Medium 1–10' })).toHaveAttribute(
       'aria-pressed',
       'false',
     );

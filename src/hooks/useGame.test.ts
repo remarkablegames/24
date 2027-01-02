@@ -23,16 +23,16 @@ describe('useGame', () => {
 
   it('accepts an injected random source and persists initial progress', () => {
     const { result } = renderHook(() =>
-      useGame(randomForHand([1, 1, 2, 8], 9)),
+      useGame(randomForHand([1, 1, 3, 4], 10)),
     );
 
     expect(
       result.current.state.initialTiles.map((tile) => tile.value.numerator),
-    ).toEqual([1, 1, 2, 8]);
-    expect(result.current.state.difficulty).toBe('easy');
+    ).toEqual([1, 1, 3, 4]);
+    expect(result.current.state.difficulty).toBe('medium');
     expect(window.localStorage.getItem(STORAGE_KEY)).toBe(
       JSON.stringify({
-        difficulty: 'easy',
+        difficulty: 'medium',
         solved: { easy: 0, medium: 0, hard: 0 },
       }),
     );
