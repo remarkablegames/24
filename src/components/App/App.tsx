@@ -14,7 +14,6 @@ export function App() {
     newPuzzle,
     changeDifficulty,
   } = useGame();
-  const config = DIFFICULTIES[state.difficulty];
 
   return (
     <div className="relative min-h-screen w-full overflow-hidden bg-stone-100 text-slate-900 transition-colors dark:bg-slate-950 dark:text-slate-100">
@@ -97,9 +96,6 @@ export function App() {
               );
             })}
           </div>
-          <p className="mt-2 text-center text-base text-slate-500 dark:text-slate-400">
-            {config.label}: {config.tagline} · numbers {config.range}
-          </p>
         </section>
 
         <GameBoard

@@ -145,9 +145,6 @@ describe('App', () => {
       'false',
     );
     expect(screen.getByText('Solved')).toBeVisible();
-    expect(
-      screen.getByText('Hard: Fewer solutions · numbers 1–13'),
-    ).toBeVisible();
     expect(tileGroup().getByRole('button', { name: '10' })).toBeVisible();
     expect(tileGroup().getByRole('button', { name: '11' })).toBeVisible();
     expect(tileGroup().getByRole('button', { name: '12' })).toBeVisible();
